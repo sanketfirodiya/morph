@@ -1,0 +1,31 @@
+{
+  "name": "@morphjs/protocol",
+  "version": "0.0.0",
+  "description": "The Morph protocol: MorphRequest types, JSON Schema and the Destination interface.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./schema.json": "./schema/morph-request.schema.json"
+  },
+  "files": ["dist", "schema"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "schema": "tsx scripts/generate-schema.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "$id": "https://github.com/sanketfirodiya/morph/blob/main/packages/protocol/schema/morph-request.schema.json",
+  "title": "MorphRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique id the handler assigns. Safe to use for idempotency."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+      "description": "When the requester submitted it (ISO 8601, UTC)."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000,
+      "description": "What the requester asked for, in their words."
+    },
+    "requester": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The requester's id in the vendor's system."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The requester's account (tenant) id in the vendor's system."
+        },
+        "name": {
+          "description": "Display name, if the vendor provides one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tenantId"
+      ],
+      "description": "Who sent the request. Always set by the server from getUser, never by the browser."
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Full URL of the page the requester was on."
+        },
+        "route": {
+          "description": "Route pattern, e.g. /tickets/:id, when the router exposes it.",
+          "type": "string"
+        },
+        "appVersion": {
+          "description": "Build or version of the vendor app the requester saw.",
+          "type": "string"
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ]
+        },
+        "locale": {
+          "type": "string"
+        },
+        "userAgent": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "description": "Context the SDK captured automatically when the request was made."
+    },
+    "attachments": {
+      "default": [],
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "screenshot"
+              },
+              "mediaType": {
+                "type": "string",
+                "enum": [
+                  "image/png",
+                  "image/jpeg",
+                  "image/webp"
+                ]
+              },
+              "data": {
+                "type": "string",
+                "description": "Base64-encoded image, redacted on the client before upload."
+              }
+            },
+            "required": [
+              "type",
+              "mediaType",
+              "data"
+            ],
+            "description": "A screenshot of what the requester saw."
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "createdAt",
+    "text",
+    "requester",
+    "context"
+  ],
+  "description": "A change request sent from a vendor app to a software factory."
+}
