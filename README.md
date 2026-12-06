@@ -11,7 +11,7 @@ Morph is a framework, not a service. You add a React launcher to your app and mo
 | Package | What it is |
 | --- | --- |
 | [`@morphjs/protocol`](packages/protocol) | `MorphRequest` types, its JSON Schema, and the `Destination` interface |
-| [`@morphjs/server`](packages/server) | `createMorphHandler` for your backend, plus the `http()` and `linear()` destinations |
+| [`@morphjs/server`](packages/server) | `createMorphHandler` for your backend, plus the `http()` destination (`linear()` coming) |
 | [`@morphjs/react`](packages/react) | `MorphProvider` and `RequestLauncher` for your React app |
 
 ## How it fits together
@@ -33,6 +33,7 @@ pnpm test        # run all tests
 pnpm typecheck
 pnpm build
 pnpm schema      # regenerate the JSON Schema after changing MorphRequest
+pnpm --filter stub-factory start   # a local factory endpoint on :4000 for manual testing
 ```
 
 The full design is in [docs/spec.md](docs/spec.md).

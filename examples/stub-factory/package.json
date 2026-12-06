@@ -1,0 +1,15 @@
+{
+  "name": "stub-factory",
+  "private": true,
+  "type": "module",
+  "description": "A minimal software factory endpoint for trying Morph locally.",
+  "scripts": {
+    "start": "tsx index.ts"
+  },
+  "dependencies": {
+    "@morphjs/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  }
+}
